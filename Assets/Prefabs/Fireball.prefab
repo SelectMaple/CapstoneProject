@@ -107,8 +107,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 129a584b8eb68284a8edaa6375bf8a4c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Veilya.Fireball
-  speed: 10
-  damage: 100
+  speed: 5
+  damage: 20
   fireballSprite: {fileID: 3890094437106877789}
 --- !u!61 &9091416902535460061
 BoxCollider2D:

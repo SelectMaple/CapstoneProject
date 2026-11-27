@@ -28,16 +28,31 @@ namespace Veilya
             maxHealth = _maxHealth;
             healthRegenRate = _healthRegenRate;
 
+            
             OnHealthUpdate?.Invoke(currentHealth); // broadcasts if your subscribed to this action, then here is current health
+            Debug.Log("Health initialized:" + currentHealth);
         }
 
         public Health(float _maxHealth)
         {
             maxHealth = _maxHealth;
+            currentHealth = _maxHealth;
         }
 
-        public Health() { }
+        public Health()
+        {
+            maxHealth = 100f;
+            currentHealth = 100f;
+        }
+       
 
+        public void AddHealth(float value)
+        {
+            currentHealth += value;
+            currentHealth = Mathf.Clamp(currentHealth, 0f, maxHealth);
+            currentHealth = Mathf.Round(currentHealth);
+            OnHealthUpdate?.Invoke(currentHealth);
+        }
         public void RemoveHealth(float value)
         {
             currentHealth = Mathf.Min(maxHealth, currentHealth - value);

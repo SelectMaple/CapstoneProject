@@ -59,7 +59,12 @@ namespace Veilya
 
         public override void GetDamage(float damage)
         {
+            Debug.Log("Damage received" + damage);
+            Debug.Log("Health before" + health.GetHealth());
+
             health.RemoveHealth(damage);
+
+            Debug.Log("Health after" + health.GetHealth());
             if (health.GetHealth() <= 0)
                 Die();
         }

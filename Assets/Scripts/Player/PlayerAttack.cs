@@ -39,7 +39,7 @@ namespace Veilya
             {
                 case PlayerMode.Fireball:pController.Shoot();
                     break;
-                case PlayerMode.Lightning:lightning.Cast(pMovement.facingDirection);
+                case PlayerMode.Lightning:lightning.Shoot(pMovement.facingDirection);
                     break;
             }
         }

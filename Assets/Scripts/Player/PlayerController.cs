@@ -11,6 +11,7 @@ namespace Veilya
         [SerializeField] Transform shootPoint;
         [SerializeField] UpgradeManager upgradeManager;
         [SerializeField] Fireball fireball;
+        [SerializeField] GameObject lightningPrefab;
         [SerializeField] string targetTag = "Enemy";
         PlayerMovement playerMovement;
         public float tempHealth;
@@ -19,13 +20,12 @@ namespace Veilya
         public Action OnDeath;
         Rigidbody2D playerRB;
 
-        private void Start()
+        private void Awake()
         {
             health = new Health(100f, 10f);
             playerRB = GetComponent<Rigidbody2D>();
             weapon = new Weapon("Player weapon", weaponDamage, projectileSpeed);
             playerMovement = GetComponent<PlayerMovement>();
-            upgradeManager = GetComponent<UpgradeManager>();
         }
 
         void Update()
@@ -33,6 +33,10 @@ namespace Veilya
             if (PlayerInput.Instance.attackPressed)
             {
                 Shoot();
+            }
+            if (PlayerInput.Instance.secondAttackPressed)
+            {
+                LightningAttack();
             }
         }
 
@@ -45,7 +49,10 @@ namespace Veilya
 
         public override void GetDamage(float damage)
         {
+            Debug.Log("Damage received" + damage);
+            Debug.Log("Health before" + health.GetHealth());
             health.RemoveHealth(damage);
+            Debug.Log("Health after" + health.GetHealth());
             if (health.GetHealth() <= 0)
                 Die();
         }
@@ -55,6 +62,18 @@ namespace Veilya
         {
             OnDeath?.Invoke();
             Destroy(gameObject);
+        }
+
+        public void LightningAttack()
+        {
+            //if (!upgradeManager.HasUpgrade(UpgradeType.LightningAttack))
+                //return;
+
+            GameObject lightningObject = Instantiate(lightningPrefab, shootPoint.position, Quaternion.identity);
+
+            Lightning lightning = lightningObject.GetComponent<Lightning>();
+
+            lightning.Shoot(playerMovement.facingDirection);
         }
     }
 
