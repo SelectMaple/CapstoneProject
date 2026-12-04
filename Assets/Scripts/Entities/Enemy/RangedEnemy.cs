@@ -71,7 +71,7 @@ namespace Veilya
         public override void Shoot()
         {
             int direction = target.position.x > transform.position.x ? 1 : -1;
-            weapon.ShootProjectile(projectilePrefab, enemyShootPoint, "Player", direction);
+            weapon.ShootProjectile(projectilePrefab, enemyShootPoint, direction);
         }
     }
 }

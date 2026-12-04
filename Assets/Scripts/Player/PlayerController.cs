@@ -15,7 +15,6 @@ namespace Veilya
         [SerializeField] Shield shieldPrefab;
         Shield shield;
         PlayerElements currentElement = PlayerElements.Fire;
-        [SerializeField] string targetTag = "Enemy";
         PlayerMovement playerMovement;
         public float tempHealth;
 
@@ -41,10 +40,6 @@ namespace Veilya
             shield.transform.localRotation = Quaternion.identity;
         }
 
-        void Start()
-        {
-        }
-
         void Update()
         {
             if (PlayerInput.Instance.attackPressed)
@@ -66,7 +61,7 @@ namespace Veilya
 
         public override void Shoot()
         {
-           weapon.ShootProjectile(fireball, shootPoint, targetTag, playerMovement.facingDirection);
+           weapon.ShootProjectile(fireball, shootPoint, playerMovement.facingDirection);
         }
         public void LightningAttack()
         {

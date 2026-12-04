@@ -20,11 +20,11 @@ namespace Veilya
 
         public Weapon() { }
 
-        public void ShootProjectile(Projectile _projectilePrefab, Transform _shootPosition, string _targetTag, int _direction)
+        public void ShootProjectile(Projectile _projectilePrefab, Transform _shootPosition, int _direction)
         {
             Projectile projectile = GameObject.Instantiate(_projectilePrefab, _shootPosition.position, _shootPosition.rotation);
 
-            projectile.SetProjectile(damage, projectileSpeed, _targetTag, _direction);
+            projectile.SetProjectile(damage, projectileSpeed, _direction);
         }
 
         public void LightningStrike(Lightning _lightning, Transform _shootPosition, int _direction, float _damage)

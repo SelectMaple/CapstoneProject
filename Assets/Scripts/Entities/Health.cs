@@ -55,7 +55,7 @@ namespace Veilya
         }
         public void RemoveHealth(float value)
         {
-            currentHealth = Mathf.Min(maxHealth, currentHealth - value);
+            currentHealth = Mathf.Clamp(currentHealth - value, 0f, maxHealth);
             OnHealthUpdate?.Invoke(currentHealth);
         }
 

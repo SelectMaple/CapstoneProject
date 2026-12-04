@@ -6,11 +6,13 @@ namespace Veilya
     public class Enemy : PlayableObjects
     {
         [SerializeField] protected float detectionRange = 3f;
-        EnemyType enemyType;
         protected Transform target;
+        protected Rigidbody2D enemyRB;
 
         protected virtual void Start()
         {
+            enemyRB = GetComponent<Rigidbody2D>();
+
             try
             {
                 target = GameObject.FindGameObjectWithTag("Player").transform;
@@ -51,7 +53,7 @@ namespace Veilya
         {
             if (speed <= 0f)
                 return;
-            transform.Translate(direction * speed * Time.deltaTime);
+            enemyRB.linearVelocity = new Vector2(direction.x * speed, enemyRB.linearVelocity.y);
         }
 
         public override void Shoot()
@@ -82,9 +84,5 @@ namespace Veilya
             Destroy(gameObject);
         }
 
-        public void SetEnemyType(EnemyType enemyType)
-        {
-            this.enemyType = enemyType;
-        }
     }
 }

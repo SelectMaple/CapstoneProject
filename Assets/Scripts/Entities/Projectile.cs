@@ -13,11 +13,10 @@ namespace Veilya
         string targetTag;
         int direction;
 
-        public void SetProjectile(float _damage, float _speed, string _targetTag, int _direction)
+        public void SetProjectile(float _damage, float _speed, int _direction)
         {
             damage = _damage;
             speed = _speed;
-            targetTag = _targetTag;
             direction = _direction;
 
             float angle = direction == 1 ? 0f : 180f;
@@ -37,16 +36,14 @@ namespace Veilya
 
         private void OnTriggerEnter2D(Collider2D collision)
         {
-            if (!collision.CompareTag(targetTag))
-                return;
-
             IDamageable damageable = collision.GetComponentInParent<IDamageable>();
 
-            if (damageable != null)
-            {
-                damageable.GetDamage(damage);
-                Destroy(gameObject);    
-            }
+            if (damageable == null)
+                return;
+            
+            damageable.GetDamage(damage);
+            Destroy(gameObject);    
+            
         }
 
     }

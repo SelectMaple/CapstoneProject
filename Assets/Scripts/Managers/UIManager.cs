@@ -1,7 +1,6 @@
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
-using Unity.VisualScripting;
 
 namespace Veilya
 {
@@ -209,6 +208,10 @@ namespace Veilya
                upgradeManager.OnUpgradeCollected -= OnUpgradeCollected; 
             }
 
+            if (playerJump != null)
+            {
+                playerJump.OnDoubleJumpStateChanged -= UpdateDoubleJump;
+            }
             
         }
     }

@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.InputSystem;
 
 namespace Veilya
 {
@@ -35,7 +34,6 @@ namespace Veilya
         {
             GroundCheck();
             FlipPlayer();
-            PlayerMoving();
             _moveMultiplier = _input.sprintHeld ? _sprintMultiplier : 1f;
         }
 
@@ -53,14 +51,6 @@ namespace Veilya
         {
             float horizontal = _input.horizontalInput;
             _playerRB.linearVelocity = new Vector2(horizontal * _moveSpeed * _moveMultiplier, _playerRB.linearVelocity.y);
-
-
-        }
-
-        void PlayerMoving()
-        {
-            float speed = Mathf.Abs(_input.horizontalInput);
-           // _animator.SetFloat("isMoving", speed);
         }
 
         void FlipPlayer()
