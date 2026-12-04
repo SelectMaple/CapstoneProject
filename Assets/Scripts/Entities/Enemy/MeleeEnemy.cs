@@ -7,7 +7,7 @@ namespace Veilya
         [SerializeField] float attackRange = 0.5f;
         [SerializeField] float attackTime = 1f;
 
-        Weapon meleeWeapon = new Weapon("Melee", 10f, 0f);
+        Weapon meleeWeapon = new Weapon("Melee", 0, 10);
 
         float timer = 0f;
         float setSpeed = 3f;

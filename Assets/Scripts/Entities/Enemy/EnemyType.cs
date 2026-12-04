@@ -6,8 +6,7 @@ namespace Veilya
     {
         Melee,
         Ranged,
-        BossMelee,
-        BossRanged
+        Boss
         
     }
 }

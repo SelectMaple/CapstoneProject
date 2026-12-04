@@ -11,12 +11,24 @@ namespace Veilya
         [SerializeField] Vector2 lightningAOE = new Vector2(4f, 2f);
         [SerializeField] LayerMask enemyLayer;
         [SerializeField] GameObject lightningPrefab;
+        [SerializeField] float spawnHeight = 2f;
 
-        public void Shoot(int facingDirection)
+        int directionFacing = 1;
+
+        public void SetLightning(float _damage, int _directionFacing)
         {
-            Vector2 aoeCenter = (Vector2)transform.position + Vector2.right * facingDirection * (lightningAOE.x / 2f);
+            damage = _damage;
+            directionFacing = _directionFacing;
 
-            Collider2D[] hits = Physics2D.OverlapBoxAll(aoeCenter, lightningAOE, 0f, enemyLayer);
+            LightningStrike();
+            
+        }
+
+        public void LightningStrike()
+        {
+            Vector2 strikeCenter = (Vector2)transform.position + Vector2.right * directionFacing * (lightningAOE.x / 2f);
+
+            Collider2D[] hits = Physics2D.OverlapBoxAll(strikeCenter, lightningAOE, 0f, enemyLayer);
 
             HashSet<IDamageable> damagedEnemies = new HashSet<IDamageable>();
 
@@ -24,21 +36,23 @@ namespace Veilya
             {
                 IDamageable damageable = hit.GetComponentInParent<IDamageable>();
 
-                if (damageable != null && damagedEnemies.Add(damageable))
+                if (damageable == null || !damagedEnemies.Add(damageable))
+                    continue;
+
+                damageable.GetDamage(damage);
+
+                Vector3 spawnPosition = hit.bounds.center + Vector3.up * spawnHeight;
+
+                if (lightningPrefab != null)
                 {
-                    damageable.GetDamage(damage);
-
-                    Vector3 spawnPosition = hit.bounds.center + Vector3.up * 2f;
-
-                    Instantiate(lightningPrefab, spawnPosition, Quaternion.identity);
+                    GameObject lightning = Instantiate(lightningPrefab, spawnPosition, Quaternion.identity);
+                    Destroy(lightning, duration);
                 }
+
             }
 
-            Destroy(gameObject, duration);
+            Destroy(gameObject);
         }
-
-
-
-       
+     
     }
 }

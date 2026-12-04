@@ -5,7 +5,7 @@ namespace Veilya
 {
     public class Enemy : PlayableObjects
     {
-        [SerializeField] float detectionRange = 3f;
+        [SerializeField] protected float detectionRange = 3f;
         EnemyType enemyType;
         protected Transform target;
 
@@ -31,7 +31,7 @@ namespace Veilya
 
             if(distance <= detectionRange)
             {
-                Vector2 direction = (target.position - transform.position).normalized;
+                Vector2 direction = new Vector2(target.position.x - transform.position.x, 0f).normalized;
                 Move(direction);
             }
 
@@ -49,6 +49,8 @@ namespace Veilya
 
         public override void Move(Vector2 direction)
         {
+            if (speed <= 0f)
+                return;
             transform.Translate(direction * speed * Time.deltaTime);
         }
 

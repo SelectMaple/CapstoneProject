@@ -16,7 +16,8 @@
             public bool sprintHeld { get; private set; }
             public bool jumpPressed { get; private set; }
             public bool attackPressed { get; private set; }
-            public bool secondAttackPressed { get; private set; }
+            public bool elementSwitchPressed { get; private set; }
+            public bool shieldPressed { get; private set; }
 
 
             // - Pause Game Button
@@ -28,7 +29,8 @@
             [SerializeField] InputActionReference sprintAction;
             [SerializeField] InputActionReference jumpAction;
             [SerializeField] InputActionReference attackAction;
-            [SerializeField] InputActionReference secondAttack;
+            [SerializeField] InputActionReference elementSwitchAction;
+            [SerializeField] InputActionReference shieldAction;
 
             [SerializeField] InputActionReference escAction;
 
@@ -59,7 +61,8 @@
                 sprintAction.action.Enable();
                 jumpAction.action.Enable();
                 attackAction.action.Enable();
-                secondAttack.action.Enable();
+                elementSwitchAction.action.Enable();
+                shieldAction.action.Enable();
 
                 escAction.action.Enable();
             }
@@ -71,7 +74,8 @@
                 sprintAction.action.Disable();
                 jumpAction.action.Disable();
                 attackAction.action.Disable();
-                secondAttack.action.Disable();
+                elementSwitchAction.action.Disable();
+                shieldAction.action.Disable();
 
                 escAction.action.Disable();
             }
@@ -109,7 +113,8 @@
                 jumpPressed = jumpAction.action.WasPressedThisFrame();
 
                 attackPressed |= attackAction.action.WasPressedThisFrame();
-                secondAttackPressed |= secondAttack.action.WasPressedThisFrame();
+                elementSwitchPressed |= elementSwitchAction.action.WasPressedThisFrame();
+                shieldPressed |= shieldAction.action.WasPressedThisFrame();
             }
 
 
@@ -128,7 +133,9 @@
                 jumpPressed = false;
 
                 attackPressed = false;
-                secondAttackPressed = false;
+                elementSwitchPressed = false;
+                shieldPressed = false;
+                
                 escPressed = false;
 
                 clear = false;

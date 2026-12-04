@@ -9,12 +9,20 @@ namespace Veilya
         [SerializeField] float weaponDamage = 100f;
         [SerializeField] float projectileSpeed = 10f;
         [SerializeField] Transform shootPoint;
-        [SerializeField] UpgradeManager upgradeManager;
-        [SerializeField] Fireball fireball;
-        [SerializeField] GameObject lightningPrefab;
+        UpgradeManager upgradeManager;
+        [SerializeField] Projectile fireball;
+        [SerializeField] Lightning lightning;
+        [SerializeField] Shield shieldPrefab;
+        Shield shield;
+        PlayerElements currentElement = PlayerElements.Fire;
         [SerializeField] string targetTag = "Enemy";
         PlayerMovement playerMovement;
         public float tempHealth;
+
+        public Health PlayerHealth => health;
+        public PlayerElements CurrentElement => currentElement;
+        public Shield PlayerShield => shield;
+        public Action<PlayerElements> OnElementChanged;
 
 
         public Action OnDeath;
@@ -24,31 +32,56 @@ namespace Veilya
         {
             health = new Health(100f, 10f);
             playerRB = GetComponent<Rigidbody2D>();
-            weapon = new Weapon("Player weapon", weaponDamage, projectileSpeed);
+            weapon = new Weapon("Player weapon", projectileSpeed, weaponDamage);
             playerMovement = GetComponent<PlayerMovement>();
+            upgradeManager = GetComponentInChildren<UpgradeManager>();
+
+            shield = Instantiate(shieldPrefab, transform);
+            shield.transform.localPosition = Vector3.zero;
+            shield.transform.localRotation = Quaternion.identity;
+        }
+
+        void Start()
+        {
         }
 
         void Update()
         {
             if (PlayerInput.Instance.attackPressed)
             {
-                Shoot();
+                ElementAttack();
             }
-            if (PlayerInput.Instance.secondAttackPressed)
+            if (PlayerInput.Instance.elementSwitchPressed)
             {
-                LightningAttack();
+                SwitchMode();
             }
+            if (shield != null && PlayerInput.Instance.shieldPressed && upgradeManager.HasUpgrade(UpgradeType.Shield))
+            {
+                shield.ShieldActivate();    
+            }
+
         }
 
         public override void Move(Vector2 direction, Vector2 target) { }
 
         public override void Shoot()
         {
-           weapon.Shoot(fireball, shootPoint, targetTag, playerMovement.facingDirection);
+           weapon.ShootProjectile(fireball, shootPoint, targetTag, playerMovement.facingDirection);
+        }
+        public void LightningAttack()
+        {
+            weapon.LightningStrike(lightning, transform, playerMovement.facingDirection, 10f);
         }
 
         public override void GetDamage(float damage)
         {
+            if (shield != null && shield.IsActive)
+            {
+                shield.ShieldHit();
+                Debug.Log("Damage blocked!");
+                return;
+            }
+
             Debug.Log("Damage received" + damage);
             Debug.Log("Health before" + health.GetHealth());
             health.RemoveHealth(damage);
@@ -58,23 +91,35 @@ namespace Veilya
         }
 
         public override void Attack(float interval) { }
+
+        void ElementAttack()
+        {
+            switch (currentElement)
+            {
+                case PlayerElements.Fire: Shoot();
+                    break;
+                case PlayerElements.Lightning: LightningAttack();
+                    break;
+            }
+        }
         public override void Die()
         {
             OnDeath?.Invoke();
             Destroy(gameObject);
         }
 
-        public void LightningAttack()
+        void SwitchMode()
         {
-            //if (!upgradeManager.HasUpgrade(UpgradeType.LightningAttack))
-                //return;
+            if (!upgradeManager.HasUpgrade(UpgradeType.LightningAttack))
+                return;
 
-            GameObject lightningObject = Instantiate(lightningPrefab, shootPoint.position, Quaternion.identity);
+            currentElement = currentElement == PlayerElements.Fire ? PlayerElements.Lightning : PlayerElements.Fire;
+            Debug.Log("Element changed to " + currentElement);
 
-            Lightning lightning = lightningObject.GetComponent<Lightning>();
+            OnElementChanged?.Invoke(currentElement);
 
-            lightning.Shoot(playerMovement.facingDirection);
         }
+
     }
 
 }

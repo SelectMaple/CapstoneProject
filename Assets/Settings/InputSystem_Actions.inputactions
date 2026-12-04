@@ -107,9 +107,19 @@
                     "priority": 0
                 },
                 {
-                    "name": "Second Attack",
+                    "name": "SwitchElement",
                     "type": "Button",
-                    "id": "be0bec3d-e0a1-46b3-9ced-e284b48897ea",
+                    "id": "408270e5-2104-410a-8eeb-f0421ef2b3cb",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                },
+                {
+                    "name": "ShieldButton",
+                    "type": "Button",
+                    "id": "6aed5133-2024-458d-a085-16a5f821672d",
                     "expectedControlType": "",
                     "processors": "",
                     "interactions": "",
@@ -516,12 +526,23 @@
                 },
                 {
                     "name": "",
-                    "id": "919e8d53-b4e9-4ca9-a8c1-bae775405b30",
-                    "path": "<Mouse>/rightButton",
+                    "id": "11a4157f-b801-4850-9bb5-c10c23dace86",
+                    "path": "<Keyboard>/2",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "Second Attack",
+                    "action": "SwitchElement",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "1b91b79b-b82c-4e05-b89b-78c4a03a1b79",
+                    "path": "<Keyboard>/3",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "ShieldButton",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }
