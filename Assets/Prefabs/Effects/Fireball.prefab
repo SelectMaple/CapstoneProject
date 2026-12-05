@@ -184,3 +184,4 @@ MonoBehaviour:
   damage: 20
   sprite: {fileID: 1448607490578829320}
   rotationOffset: 180
+  timer: 2

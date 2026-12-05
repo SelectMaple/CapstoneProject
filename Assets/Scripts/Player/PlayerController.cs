@@ -26,6 +26,7 @@ namespace Veilya
 
         public Action OnDeath;
         Rigidbody2D playerRB;
+        bool isDead;
 
         private void Awake()
         {
@@ -42,6 +43,9 @@ namespace Veilya
 
         void Update()
         {
+            if (isDead || GameManager.GetInstance() == null || GameManager.GetInstance().currentGameState != GameManager.GameState.GamePlaying)
+                    return;
+            
             if (PlayerInput.Instance.attackPressed)
             {
                 ElementAttack();
@@ -70,6 +74,9 @@ namespace Veilya
 
         public override void GetDamage(float damage)
         {
+            if (isDead)
+                return;
+
             if (shield != null && shield.IsActive)
             {
                 shield.ShieldHit();
@@ -78,7 +85,6 @@ namespace Veilya
             }
 
             Debug.Log("Damage received" + damage);
-            Debug.Log("Health before" + health.GetHealth());
             health.RemoveHealth(damage);
             Debug.Log("Health after" + health.GetHealth());
             if (health.GetHealth() <= 0)
@@ -99,8 +105,14 @@ namespace Veilya
         }
         public override void Die()
         {
+            if (isDead)
+                return;
+
+            isDead = true;
+
             OnDeath?.Invoke();
-            Destroy(gameObject);
+
+            Debug.Log("Player has died");
         }
 
         void SwitchMode()
@@ -113,6 +125,17 @@ namespace Veilya
 
             OnElementChanged?.Invoke(currentElement);
 
+        }
+
+        public void PlayerRespawn(Vector3 respawnPosition)
+        {
+            transform.position = respawnPosition;
+            playerRB.linearVelocity = Vector2.zero;
+
+            health.RestoreHealth();
+
+            isDead = false;
+            Debug.Log("Player has resurrected");
         }
 
     }

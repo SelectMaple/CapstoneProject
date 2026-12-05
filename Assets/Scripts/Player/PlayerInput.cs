@@ -97,7 +97,7 @@
                 // - Pausing game button
                 escPressed |= escAction.action.WasPressedThisFrame();
 
-                // if (GameManager.instance.currentGameState != GameManager.GameState.GamePlaying) return;
+                if (GameManager.instance.currentGameState != GameManager.GameState.GamePlaying) return;
 
                 Vector2 move = moveAction.action.ReadValue<Vector2>();
                 Vector2 look = lookAction.action.ReadValue<Vector2>();

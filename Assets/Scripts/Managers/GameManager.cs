@@ -1,18 +1,29 @@
 using System;
-using System.Collections;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 namespace Veilya
 {
     public class GameManager : MonoBehaviour
     {
-
+        [SerializeField] UIManager uiManager;
         [SerializeField] PlayerController player;
-        bool isPlaying; 
+        [SerializeField] RespawnManager respawnManager;
 
+        public enum GameState
+        {
+            GameIntro,
+            GameStart,
+            GamePlaying,
+            Paused,
+            GameOver,
+            GameEnd
+        }
 
-        public Action onGameStart;
-        public Action onGameEnd;
+        public GameState currentGameState = GameState.GameIntro;
+
+        public Action<Enemy> onEnemyDeath;
+
 
         #region Singleton
 
@@ -26,7 +37,8 @@ namespace Veilya
         {
             if (instance != null && instance != this)
             {
-                Destroy(this);
+                Destroy(gameObject);
+                return;
             }
             instance = this;
         }
@@ -39,31 +51,141 @@ namespace Veilya
 
         void Start()
         {
-            StartGame();
+            if (player != null)
+            {
+                player.OnDeath -= OnGameOver;
+                player.OnDeath += OnGameOver;
+            }
+                
+            ChangeState(GameState.GameStart);
+        }
+
+        public void ChangeState(GameState newState)
+        {
+            if (currentGameState == newState)
+                return;
+
+            currentGameState = newState;
+
+            switch (newState)
+            {
+                case GameState.GameIntro:
+                    OnGameIntro();
+                    break;
+                case GameState.GameStart:
+                    OnGameStart();
+                    break;
+                case GameState.GamePlaying:
+                    OnGamePlaying();
+                    break;
+                case GameState.Paused:
+                    OnPaused();
+                    break;
+                case GameState.GameOver:
+                    OnGameOver();
+                    break;
+                case GameState.GameEnd:
+                    OnGameEnd();
+                    break;
+
+            }
+        }
+
+        void Update()
+        {
+            if (currentGameState == GameState.GameOver || currentGameState == GameState.GameEnd)
+                return;
+
+            if (PlayerInput.Instance != null && PlayerInput.Instance.escPressed)
+            {
+                if (currentGameState == GameState.Paused)
+                {
+                    ChangeState(GameState.GamePlaying);
+                }
+                else if (currentGameState == GameState.GamePlaying)
+                {
+                    ChangeState(GameState.Paused);
+                }
+            }
         }
 
         public void NotifyDeath(Enemy enemy)
         {
-
+            onEnemyDeath?.Invoke(enemy);
         }
 
-        public bool isPlayer()
+        public void OnGameIntro()
         {
-            return isPlaying;
+            Debug.Log("Game intro");
         }
 
-        public void StartGame()
+        public void OnGameStart()
+        { 
+            Time.timeScale = 1f;
+            ChangeState(GameState.GamePlaying);
+            Debug.Log("Game start state");
+        }
+
+        public void OnGameOver()
         {
-            isPlaying = true;
+            Time.timeScale = 0f;
+            currentGameState = GameState.GameOver;
+            uiManager.ShowGameOver();
 
-            player.OnDeath += StopGame;
-            onGameStart?.Invoke();
+            Debug.Log("Game over state");
         }
 
-        public void StopGame()
+        public void OnPaused()
         {
-            isPlaying = false;
+            Time.timeScale = 0f;
+            uiManager.ShowPauseMenu();
+            Debug.Log("Game paused");
         }
 
+        public void OnGamePlaying()
+        {
+            Time.timeScale = 1f;
+            uiManager.HideMenu();
+            Debug.Log("Game is playing..");
+        }
+
+        public void OnGameEnd()
+        {
+            Time.timeScale = 0f;
+            uiManager.ShowGameEnd();
+            Debug.Log("Game has ended");
+        }
+
+
+        public void RestartGame()
+        {
+            Time.timeScale = 1f;
+            SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+            Debug.Log("Game is restarting..");
+        }
+
+        public void ResumeGame()
+        {
+            ChangeState(GameState.GamePlaying);
+        }
+
+        public void RespawnAtCheckpoint()
+        {
+            respawnManager.RespawnCheckpoint();
+            ChangeState(GameState.GamePlaying);
+        }
+
+        void OnDestroy()
+        {
+            if (player != null)
+            {
+                player.OnDeath -= OnGameOver;
+            }
+
+            if (instance == this)
+            {
+                instance = null;
+            }
+        }
     }
 }

@@ -8,10 +8,13 @@ namespace Veilya
         [SerializeField] float damage = 10f;
         [SerializeField] Transform sprite;
         [SerializeField] float rotationOffset;
-
-
-        string targetTag;
+        [SerializeField] float timer = 2f;
         int direction;
+
+        void Awake()
+        {
+            Destroy(gameObject, timer);
+        }
 
         public void SetProjectile(float _damage, float _speed, int _direction)
         {

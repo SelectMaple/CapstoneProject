@@ -27,23 +27,31 @@ namespace Veilya
         [SerializeField] Image doubleJumpImage;
         [SerializeField] Color doubleJumpReady = Color.green;
 
-
         [Header("Cooldown Color")]
         [SerializeField] Color cooldownColor = Color.grey;
+
 
         [Header("Notifications")]
         [SerializeField] GameObject upgradeNotif;
         [SerializeField] TMP_Text upgradeName;
         [SerializeField] TMP_Text upgradeDesc;
         [SerializeField] TMP_Text upgradeButton;
-
         [SerializeField] float timerNotif = 3f;
+
+        [Header("MenuUI")]
+        [SerializeField] GameObject gameOverPanel;
+        [SerializeField] GameObject pauseMenuPanel;
+        [SerializeField] GameObject gameEndPanel;
+
 
         UpgradeManager upgradeManager;
         PlayerController player;
         PlayerJump playerJump;
+
+
         void Start()
-        {
+        { 
+
             player = FindAnyObjectByType<PlayerController>();
 
 
@@ -188,6 +196,33 @@ namespace Veilya
         void HideUpgradeNotification()
         {
             upgradeNotif.SetActive(false);
+        }
+
+        public void ShowBossDestroyedNotification(string name, string desc, string button)
+        {
+            ShowUpgradeNotifications(name, desc, button);
+        }
+
+        public void ShowPauseMenu()
+        {
+            pauseMenuPanel.SetActive(true);
+        }
+
+        public void ShowGameEnd()
+        {
+            gameEndPanel.SetActive(true);
+        }
+
+        public void ShowGameOver()
+        {
+            gameOverPanel.SetActive(true);
+        }
+
+        public void HideMenu()
+        {
+            pauseMenuPanel.SetActive(false);
+            gameOverPanel.SetActive(false);
+            gameEndPanel.SetActive(false);
         }
 
         void OnDestroy()

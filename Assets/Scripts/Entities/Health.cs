@@ -59,7 +59,11 @@ namespace Veilya
             OnHealthUpdate?.Invoke(currentHealth);
         }
 
-
+        public void RestoreHealth()
+        {
+            currentHealth = maxHealth;
+            OnHealthUpdate?.Invoke(currentHealth);
+        }
     }
 
 }
