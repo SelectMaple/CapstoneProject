@@ -104,9 +104,9 @@ GameObject:
   - component: {fileID: 8028055663198636235}
   - component: {fileID: 2922822209330315881}
   - component: {fileID: 7790146245814691620}
-  m_Layer: 11
+  m_Layer: 0
   m_Name: Chest
-  m_TagString: Untagged
+  m_TagString: Breakable Object
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0

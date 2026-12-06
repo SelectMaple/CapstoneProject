@@ -36,7 +36,7 @@ namespace Veilya
             {
                 IDamageable damageable = hit.GetComponentInParent<IDamageable>();
 
-                if (damageable == null || !damagedEnemies.Add(damageable))
+                if (damageable == null || damageable is SecondBoss || !damagedEnemies.Add(damageable))
                     continue;
 
                 damageable.GetDamage(damage);

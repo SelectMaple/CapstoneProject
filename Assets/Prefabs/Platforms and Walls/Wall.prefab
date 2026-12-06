@@ -18,7 +18,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2878041854010316797, guid: f21fdd603d3500b42ab921017e304283, type: 3}
       propertyPath: m_TagString
-      value: Untagged
+      value: Wall
+      objectReference: {fileID: 0}
+    - target: {fileID: 6923554466703415770, guid: f21fdd603d3500b42ab921017e304283, type: 3}
+      propertyPath: m_Color.b
+      value: 0.1128729
+      objectReference: {fileID: 0}
+    - target: {fileID: 6923554466703415770, guid: f21fdd603d3500b42ab921017e304283, type: 3}
+      propertyPath: m_Color.g
+      value: 0.1128729
+      objectReference: {fileID: 0}
+    - target: {fileID: 6923554466703415770, guid: f21fdd603d3500b42ab921017e304283, type: 3}
+      propertyPath: m_Color.r
+      value: 0.3132075
       objectReference: {fileID: 0}
     - target: {fileID: 6923554466703415770, guid: f21fdd603d3500b42ab921017e304283, type: 3}
       propertyPath: m_Enabled

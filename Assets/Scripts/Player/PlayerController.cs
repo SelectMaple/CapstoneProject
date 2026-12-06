@@ -23,7 +23,7 @@ namespace Veilya
         public Shield PlayerShield => shield;
         public Action<PlayerElements> OnElementChanged;
 
-
+        string targetTag = "Enemy";
         public Action OnDeath;
         Rigidbody2D playerRB;
         bool isDead;
@@ -65,7 +65,7 @@ namespace Veilya
 
         public override void Shoot()
         {
-           weapon.ShootProjectile(fireball, shootPoint, playerMovement.facingDirection);
+           weapon.ShootProjectile(fireball, shootPoint, playerMovement.facingDirection, targetTag);
         }
         public void LightningAttack()
         {

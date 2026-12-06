@@ -45,7 +45,7 @@ namespace Veilya
 
             bossSpawned = true;
 
-            spawnedBoss = Instantiate(bossPrefab, spawnPoint.position, Quaternion.Euler(0f, 0f, 90f));
+            spawnedBoss = Instantiate(bossPrefab, spawnPoint.position, spawnPoint.rotation);
 
             foreach (GameObject doors in doorBarriers)
             {

@@ -52,7 +52,12 @@ namespace Veilya
         public override void Move(Vector2 direction)
         {
             if (speed <= 0f)
+            {
+                enemyRB.linearVelocity = new Vector2(0f, enemyRB.linearVelocity.y);
                 return;
+            }
+               
+
             enemyRB.linearVelocity = new Vector2(direction.x * speed, enemyRB.linearVelocity.y);
         }
 

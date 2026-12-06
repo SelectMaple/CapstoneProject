@@ -12,13 +12,14 @@ namespace Veilya
         [SerializeField] float attackRange = 7f;
         [SerializeField] Transform enemyDirection;
 
+        string targetTag = "Player";
         float timer = 0f;
         float setSpeed = 3f;
 
         protected override void Start()
         {
             base.Start();
-            health = new Health(100f, 0f, 100f);
+            health = new Health(160f, 0f, 160f);
             weapon = new Weapon("Magic Attack", projectileSpeed, damage);
             setSpeed = speed;
 
@@ -29,11 +30,13 @@ namespace Veilya
             if (target == null)
                 return;
 
-            float distance = Mathf.Abs(target.position.x - transform.position.x);
+            float xDistance = Mathf.Abs(target.position.x - transform.position.x);
+            float yDistance = Mathf.Abs(target.position.y - transform.position.y);
 
-            if (distance > detectionRange)
+            if (xDistance > detectionRange || yDistance > detectionRange /2f)
             {
                 speed = 0f;
+                Move(Vector2.zero);
                 timer = 0f;
                 return;
             }
@@ -44,9 +47,10 @@ namespace Veilya
             scale.x = Mathf.Abs(scale.x) * direction;
             enemyDirection.localScale = scale;
 
-            if (distance <= attackRange)
+            if (xDistance <= attackRange)
             {
                 speed = 0f;
+                Move(Vector2.zero);
                 Attack(attackInterval);
             }
             else
@@ -71,7 +75,7 @@ namespace Veilya
         public override void Shoot()
         {
             int direction = target.position.x > transform.position.x ? 1 : -1;
-            weapon.ShootProjectile(projectilePrefab, enemyShootPoint, direction);
+            weapon.ShootProjectile(projectilePrefab, enemyShootPoint, direction, targetTag);
         }
     }
 }

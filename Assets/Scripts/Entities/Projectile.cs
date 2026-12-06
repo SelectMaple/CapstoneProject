@@ -9,6 +9,8 @@ namespace Veilya
         [SerializeField] Transform sprite;
         [SerializeField] float rotationOffset;
         [SerializeField] float timer = 2f;
+
+        string targetTag;
         int direction;
 
         void Awake()
@@ -16,11 +18,12 @@ namespace Veilya
             Destroy(gameObject, timer);
         }
 
-        public void SetProjectile(float _damage, float _speed, int _direction)
+        public void SetProjectile( int _direction, string _targetTag)
         {
-            damage = _damage;
-            speed = _speed;
             direction = _direction;
+            targetTag = _targetTag;
+
+            Debug.Log("Projectile damage set to " + damage);
 
             float angle = direction == 1 ? 0f : 180f;
 
@@ -39,6 +42,15 @@ namespace Veilya
 
         private void OnTriggerEnter2D(Collider2D collision)
         {
+            if (collision.CompareTag("Ground") || collision.CompareTag("Wall"))
+            {
+                Destroy(gameObject);
+                return;
+            }
+
+            if (!collision.CompareTag(targetTag) && !collision.CompareTag("Breakable Object")) 
+                return;
+
             IDamageable damageable = collision.GetComponentInParent<IDamageable>();
 
             if (damageable == null)

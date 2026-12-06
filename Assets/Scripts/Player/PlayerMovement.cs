@@ -16,6 +16,7 @@ namespace Veilya
         [SerializeField] Transform _groundCheck;
         [SerializeField] LayerMask _groundMask;
         [SerializeField] float _groundCheckRadius = 0.2f;
+        
 
       //  [SerializeField] Animator _animator;
         Vector3 _scale;

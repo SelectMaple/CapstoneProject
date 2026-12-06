@@ -38,12 +38,14 @@ namespace Veilya
         [SerializeField] TMP_Text upgradeButton;
         [SerializeField] float timerNotif = 3f;
 
+
         [Header("MenuUI")]
         [SerializeField] GameObject gameOverPanel;
         [SerializeField] GameObject pauseMenuPanel;
         [SerializeField] GameObject gameEndPanel;
-
-
+        [SerializeField] TMP_Text relicCount;
+        
+        
         UpgradeManager upgradeManager;
         PlayerController player;
         PlayerJump playerJump;
@@ -156,6 +158,14 @@ namespace Veilya
                 doubleJumpImage.color = cooldownColor;
         }
 
+        void UpdateRelicCount()
+        {
+            int collected = RelicManager.Instance.RelicCount;
+            int total = RelicManager.Instance.TotalRelic;
+
+            relicCount.text = "Relics: " + collected + "/" + total;
+        }
+
         void OnUpgradeCollected(UpgradeType upgrade)
         {
             switch (upgrade)
@@ -180,7 +190,7 @@ namespace Veilya
             
         }
 
-        void ShowUpgradeNotifications(string name, string desc, string button)
+        public void ShowUpgradeNotifications(string name, string desc, string button)
         {
             upgradeName.text = name;
             upgradeDesc.text = desc;
@@ -203,18 +213,25 @@ namespace Veilya
             ShowUpgradeNotifications(name, desc, button);
         }
 
+
         public void ShowPauseMenu()
         {
+            UpdateRelicCount();
+            relicCount.gameObject.SetActive(true);
             pauseMenuPanel.SetActive(true);
         }
 
         public void ShowGameEnd()
         {
+            UpdateRelicCount();
+            relicCount.gameObject.SetActive(true);
             gameEndPanel.SetActive(true);
         }
 
         public void ShowGameOver()
         {
+            UpdateRelicCount();
+            relicCount.gameObject.SetActive(true);
             gameOverPanel.SetActive(true);
         }
 
@@ -223,6 +240,8 @@ namespace Veilya
             pauseMenuPanel.SetActive(false);
             gameOverPanel.SetActive(false);
             gameEndPanel.SetActive(false);
+
+            relicCount.gameObject.SetActive(false);
         }
 
         void OnDestroy()
