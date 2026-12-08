@@ -149,7 +149,7 @@ Transform:
   m_GameObject: {fileID: 5708149736370252381}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -1.959, y: 0, z: 0}
+  m_LocalPosition: {x: -1.959, y: -0.21, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -244,7 +244,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6238608222087844053}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 6.228, y: -1.51, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -265,7 +265,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Veilya.RangedEnemy
   speed: 2
-  detectionRange: 11
+  detectionRange: 15
   projectilePrefab: {fileID: 4469015207631186635, guid: fd1f0155a75a0ba4f94f8cf0e84c412a, type: 3}
   enemyShootPoint: {fileID: 1963313693575611108}
   damage: 10
@@ -307,8 +307,8 @@ CapsuleCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: -1.95, y: -0.0065174103}
-  m_Size: {x: 1.0900002, y: 2.0495863}
+  m_Offset: {x: -1.95, y: -0.21040559}
+  m_Size: {x: 1.0900002, y: 2.0556726}
   m_Direction: 0
 --- !u!50 &-6106645390948006214
 Rigidbody2D:

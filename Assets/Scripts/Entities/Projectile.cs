@@ -23,8 +23,6 @@ namespace Veilya
             direction = _direction;
             targetTag = _targetTag;
 
-            Debug.Log("Projectile damage set to " + damage);
-
             float angle = direction == 1 ? 0f : 180f;
 
             sprite.localRotation = Quaternion.Euler(0f, 0f, angle + rotationOffset);

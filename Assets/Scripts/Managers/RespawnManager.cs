@@ -23,9 +23,16 @@ namespace Veilya
             Debug.Log("Checkpoint! You will respawn here if you fail");
         }
 
-        public void RespawnCheckpoint()
+        public bool RespawnCheckpoint()
         {
+            if (currentCheckpoint == null)
+            {
+                Debug.Log("No checkpoints activated, please proceed to restart");
+                return false;
+            }
+
             player.PlayerRespawn(currentCheckpoint.transform.position);
+            return true;
         }
     }
 }

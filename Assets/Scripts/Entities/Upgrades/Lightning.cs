@@ -41,7 +41,7 @@ namespace Veilya
 
                 damageable.GetDamage(damage);
 
-                Vector3 spawnPosition = hit.bounds.center + Vector3.up * spawnHeight;
+                Vector3 spawnPosition = new Vector3(hit.bounds.center.x, hit.bounds.max.y + spawnHeight, hit.bounds.center.z);
 
                 if (lightningPrefab != null)
                 {

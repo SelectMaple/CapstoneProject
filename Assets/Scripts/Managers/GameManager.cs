@@ -171,7 +171,11 @@ namespace Veilya
 
         public void RespawnAtCheckpoint()
         {
-            respawnManager.RespawnCheckpoint();
+            if (!respawnManager.RespawnCheckpoint())
+            {
+                RestartGame();
+                return;
+            }
             ChangeState(GameState.GamePlaying);
         }
 

@@ -33,6 +33,9 @@ namespace Veilya
 
         void Update()
         {
+            if (GameManager.GetInstance().currentGameState != GameManager.GameState.GamePlaying)
+                return;
+
             GroundCheck();
             FlipPlayer();
             _moveMultiplier = _input.sprintHeld ? _sprintMultiplier : 1f;
@@ -40,6 +43,8 @@ namespace Veilya
 
         void FixedUpdate()
         {
+            if (GameManager.GetInstance().currentGameState != GameManager.GameState.GamePlaying)
+                return;
             MovePlayer();
         }
 

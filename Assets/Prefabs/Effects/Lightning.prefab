@@ -112,4 +112,4 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 256
   lightningPrefab: {fileID: 7035810309150829445}
-  spawnHeight: 2
+  spawnHeight: 1

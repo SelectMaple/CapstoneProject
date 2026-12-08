@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 9043150887805922233}
   - component: {fileID: 6653306547448549511}
   - component: {fileID: 299032385441443829}
-  - component: {fileID: 1507662980542477749}
+  - component: {fileID: 5464944165699741843}
   m_Layer: 9
   m_Name: HealthRegen
   m_TagString: Untagged
@@ -149,7 +149,7 @@ PolygonCollider2D:
       - {x: 0.51183105, y: 0.008526325}
       - {x: 0.086875916, y: 0.2239716}
   m_UseDelaunayMesh: 1
---- !u!114 &1507662980542477749
+--- !u!114 &5464944165699741843
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -161,4 +161,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3bfc7021ff1b38644b946ed57f1766b2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Veilya.HealthPickUp
-  healthRegen: 20
+  healthRegen: 60

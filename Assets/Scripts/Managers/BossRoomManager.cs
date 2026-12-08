@@ -1,4 +1,3 @@
-using System.Threading;
 using UnityEngine;
 
 namespace Veilya
@@ -13,6 +12,8 @@ namespace Veilya
         [SerializeField] string bossDestroyedTitle;
         [SerializeField] string bossDestroyedDesc;
         [SerializeField] string bossDestroyedMsg;
+
+        [SerializeField] Transform[] bossMovePositions;
 
         GameObject spawnedBoss;
         bool bossSpawned = false;
@@ -46,6 +47,13 @@ namespace Veilya
             bossSpawned = true;
 
             spawnedBoss = Instantiate(bossPrefab, spawnPoint.position, spawnPoint.rotation);
+
+            ThirdBoss thirdBoss = spawnedBoss.GetComponent<ThirdBoss>();
+
+            if (thirdBoss != null)
+            {
+                thirdBoss.SetMovePosition(bossMovePositions);
+            }
 
             foreach (GameObject doors in doorBarriers)
             {

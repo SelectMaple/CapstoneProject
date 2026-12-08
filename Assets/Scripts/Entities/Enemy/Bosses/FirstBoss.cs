@@ -6,9 +6,9 @@ namespace Veilya
     {
         enum FirstBossState
         {
-            Idle,
-            Attack,
-            Return
+            IdleState,
+            AttackState,
+            MoveState
             
         }
 
@@ -20,7 +20,7 @@ namespace Veilya
 
         Rigidbody2D firstBossRB;
 
-        FirstBossState currentState = FirstBossState.Idle;
+        FirstBossState currentState = FirstBossState.IdleState;
 
         Vector2 idleStart;
         Vector2 playerPosition;
@@ -48,14 +48,14 @@ namespace Veilya
         {
             switch (currentState)
             {
-                case FirstBossState.Idle:
+                case FirstBossState.IdleState:
                     Idle();
                     break;
 
-                case FirstBossState.Attack:
+                case FirstBossState.AttackState:
                     Attack();
                     break;
-                case FirstBossState.Return:
+                case FirstBossState.MoveState:
                     Return();
                     break;
 
@@ -73,7 +73,7 @@ namespace Veilya
             {
                 playerPosition = target.position;
 
-                currentState = FirstBossState.Attack;
+                currentState = FirstBossState.AttackState;
                 timer = 0f;
                 Debug.Log("BOSS IS ATTACKING!");
             }
@@ -89,7 +89,7 @@ namespace Veilya
 
             if (Vector2.Distance(newPosition, playerPosition) <= stopDistance || timer >= maxAttackTime)
             {
-                currentState = FirstBossState.Return;
+                currentState = FirstBossState.MoveState;
                 timer = 0f;
                 Debug.Log("Boss is returning");
             }
@@ -105,7 +105,7 @@ namespace Veilya
             {
                 firstBossRB.position = idleStart;
 
-                currentState = FirstBossState.Idle;
+                currentState = FirstBossState.IdleState;
                 timer = 0f;
 
                 Debug.Log("Boss has returned to idle");
