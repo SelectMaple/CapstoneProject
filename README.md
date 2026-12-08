@@ -1,0 +1,35 @@
+# **V*** (Working Title)
+
+V* is an early playable prototype of a 2D fantasy platformer with Metroidvania-inspired elements, developed in Unity using C#.
+
+# **About the Game**
+Players take control of the main character, a young student who ventures into the depths of hell to save their friend that has perished. In order to save them, they must defeat Death itself.
+
+This is a prototype that focuses on the game's main gameplay system, including platforming, combat, exploration and progression throughout the game. It serves as an early base on the final concept.
+
+# **Features**
+- 2D Platform and character movement
+- Main attack (Fireball) and unlockable secondary (Lightning)
+- Permanent unlockable upgrades
+- Two enemy types (melee and ranged)
+- Boss fights
+- Health system with health restoration pickups
+- Checkpoints
+- Breakable objects and chests
+- Hidden collectible trophies
+- Restart system to replay game
+
+# **Controls**
+Controls here
+
+# **Documentation**
+Documentation here
+
+# **Play**
+Play link here
+
+
+
+ 
+
+
