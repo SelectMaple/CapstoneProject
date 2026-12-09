@@ -25,10 +25,12 @@ Shoot - Left Mouse Button
 Jump - Spacebar
 
 # **Documentation**
-Documentation here
+[Game Design Document](Documentation/Design_Document.pdf)
+[UML Diagram](Documentation/V_DevelopmentDiagrams.pdf)
+[Devlog](Documentation/Devlog_V*.pdf)
 
 # **Play**
-Play link here
+[Play](https://play.unity.com/api/v1/games/game/7cff71e3-5d82-40bf-be2f-0347520912af/build/latest/frame)
 
 
 
