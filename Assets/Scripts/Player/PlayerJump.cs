@@ -7,8 +7,6 @@ namespace Veilya
     {
         [SerializeField] PlayerInput _input;
         [SerializeField] float _jumpVelocity = 10f;
-
-      //  [SerializeField] Animator _animator;
         PlayerMovement _playerMovementBehaviour;
         UpgradeManager _upgradeManager;
 
@@ -20,7 +18,6 @@ namespace Veilya
         {
             _playerMovementBehaviour = GetComponent<PlayerMovement>();
             _upgradeManager = GetComponentInChildren<UpgradeManager>();
-           // _animator = GetComponent<Animator>();
 
         }
 
@@ -36,13 +33,6 @@ namespace Veilya
             {
                 Jump();
             }
-
-          //  if (_animator != null)
-          //  {
-               // _animator.SetBool("isGrounded", _playerMovementBehaviour.isGrounded);
-
-           // }
-
 
         }
 
