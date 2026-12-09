@@ -20,7 +20,9 @@ This is a prototype that focuses on the game's main gameplay system, including p
 - Restart system to replay game
 
 # **Controls**
-Controls here
+Movement - A/D
+Shoot - Left Mouse Button
+Jump - Spacebar
 
 # **Documentation**
 Documentation here
